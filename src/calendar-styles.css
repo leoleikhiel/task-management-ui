@@ -1,0 +1,24 @@
+/* Minimal styles - only visual enhancements, no behavior changes */
+.rbc-calendar {
+  font-family: inherit;
+}
+
+.rbc-header {
+  padding: 12px 8px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.rbc-today {
+  background-color: #f5f7fa;
+}
+
+.rbc-event {
+  padding: 4px 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.rbc-event:hover {
+  opacity: 0.9;
+}
