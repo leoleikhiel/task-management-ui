@@ -7,8 +7,12 @@ import {
     Button,
     Typography,
     Alert,
-    Box
+    Box,
+    Divider,
+    Chip
 } from '@mui/material';
+import { GoogleLogin } from '@react-oauth/google';
+import axios from 'axios';
 
 function Login() {
     const [email, setEmail] = useState('');
@@ -38,6 +42,35 @@ function Login() {
         } else {
             setError(result.error);
         }
+    };
+
+    const handleGoogleSuccess = async (credentialResponse) => {
+        try {
+            setLoading(true);
+            setError('');
+
+            const response = await axios.post('https://localhost:7081/api/auth/google', {
+                idToken: credentialResponse.credential
+            });
+
+            const { token, user } = response.data;
+
+            localStorage.setItem('token', token);
+            localStorage.setItem('user', JSON.stringify(user));
+
+            axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+            window.location.reload();
+        } catch (err) {
+            console.error('Google sign-in error:', err);
+            setError(err.response?.data?.message || 'Google Sign-In Failed. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleGoogleError = () => {
+        setError('Google sign-in was cancelled or failed.');
     };
 
     return (
@@ -93,6 +126,24 @@ function Login() {
                     >
                         {loading ? 'Signing in...' : 'Sign In'}
                     </Button>
+
+                    <Divider sx={{ my: 2 }}>
+                        <Typography variant='body2' color='text.secondary'>
+                            OR
+                        </Typography>
+                    </Divider>
+
+                    <Box>
+                        <GoogleLogin
+                            onSuccess={handleGoogleSuccess}
+                            onError={handleGoogleError}
+                            useOneTap={false}
+                            text='signin-with'
+                            shape='rectangular'
+                            size='large'
+                            width='100%'
+                        />
+                    </Box>
                 </Box>
 
                 {/* Quick login buttons for testing */}

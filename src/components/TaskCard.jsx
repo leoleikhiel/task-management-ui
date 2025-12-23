@@ -5,20 +5,21 @@ import {
 	Checkbox,
 	Box,
 	Chip,
-  useMediaQuery,
-  useTheme
+	useMediaQuery,
+	useTheme,
 } from "@mui/material";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { theme } from "../theme";
+import TaskSyncButton from "./TaskSyncButton";
 
 const getCategoryColor = (categoryName) => {
 	return theme.colors.categories[categoryName] || "#757575";
 };
 
 function TaskCard({ task, onToggleComplete, onClick }) {
-  const muiTheme = useTheme();
-  const isMobile = useMediaQuery(muiTheme.breakpoints.down('sm'));
+	const muiTheme = useTheme();
+	const isMobile = useMediaQuery(muiTheme.breakpoints.down("sm"));
 	const formatDate = (dateString) => {
 		if (!dateString) return "No due date";
 		const date = new Date(dateString);
@@ -116,6 +117,9 @@ function TaskCard({ task, onToggleComplete, onClick }) {
 								/>
 							)}
 						</Box>
+					</Box>
+					<Box onClick={(e) => e.stopPropagation()} sx={{ ml: 1 }}>
+						<TaskSyncButton task={task} />
 					</Box>
 				</Box>
 			</CardContent>

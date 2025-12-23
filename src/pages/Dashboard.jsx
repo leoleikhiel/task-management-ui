@@ -1,6 +1,7 @@
 import { Container, Typography, Paper, useMediaQuery, useTheme } from "@mui/material";
 import TaskList from "../components/TaskList";
 import { theme } from "../theme";
+import CalendarConnect from '../components/CalendarConnect';
 
 function Dashboard() {
 	const muiTheme = useTheme();
@@ -8,6 +9,19 @@ function Dashboard() {
 
 	return (
 		<Container maxWidth="lg" sx={{ py: 4 }}>
+			<Paper
+				elevation={0}
+				sx={{
+					p: isMobile ? 2 : 4,
+					borderRadius: 3,
+					background: "rgba(255, 255, 255, 0.9)",
+					backdropFilter: "blur(10px)",
+					border: "1px solid rgba(255,255,255,0.3)",
+					mb: 3
+				}}
+			>
+				<CalendarConnect />
+			</Paper>
 			<Paper
 				elevation={0}
 				sx={{

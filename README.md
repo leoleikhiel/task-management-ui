@@ -1,76 +1,130 @@
-# 📋 Task Management UI
+# 📱 Task Management UI
 
-A modern, responsive task management application built with React 18, Material-UI, and integrated with ASP.NET Core backend API.
+A modern, responsive frontend application for the Task Management System, built with React and designed for seamless task organization and productivity.
 
-[![React](https://img.shields.io/badge/React-18-blue)](https://react.dev/)
-[![Material-UI](https://img.shields.io/badge/Material--UI-5-blue)](https://mui.com/)
-[![Vite](https://img.shields.io/badge/Vite-5-purple)](https://vitejs.dev/)
+[![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.0+-06B6D4?logo=tailwind-css)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[🎬 Live Demo](#) | [📖 Documentation](#) | [🐛 Report Bug](https://github.com/yourusername/task-management-ui/issues)
+> **Frontend Interface for the Task Management System** | [API Repository](https://github.com/leoleikhiel/TaskManagementAPI)
 
 ---
 
-## 🌟 Features
+## 🌟 Overview
 
-### ✅ Core Features
-- **JWT Authentication** - Secure login with token-based authentication
-- **Task Management** - Full CRUD operations for tasks
-- **Category System** - Organize tasks with color-coded categories
-- **Task Notes** - Add notes to tasks with 1-hour edit window
-- **Calendar View** - Visual timeline with React Big Calendar
-- **Multiple Views** - Dashboard (Today), All Tasks, Calendar, Overdue
-- **Responsive Design** - Works seamlessly on desktop, tablet, and mobile
+A beautiful and intuitive task management interface featuring calendar views, advanced filtering, note-taking, and real-time analytics. Built with modern React patterns and best practices.
 
-### 🎨 User Interface
-- **Material-UI Components** - Professional, accessible UI
-- **Dark Theme** - Purple gradient with frosted glass effects
-- **Smooth Animations** - Hover effects and transitions
-- **Empty States** - Helpful messages when no data
-- **Loading Indicators** - Visual feedback during API calls
-- **Snackbar Notifications** - Success/error messages
-
-### 📱 Responsive Features
-- **Mobile Navigation** - Hamburger menu with drawer
-- **Fullscreen Modals** - Better mobile experience
-- **Adaptive Calendar** - Simplified views on small screens
-- **Touch-Friendly** - Optimized for touch interactions
+**Key Highlights:**
+- 📅 Multiple calendar views (daily, weekly, monthly)
+- 📝 Rich task notes with editing capabilities
+- 🔍 Advanced search and filtering
+- 📊 Interactive analytics dashboard
+- 🎨 Modern, responsive UI design
+- 🔐 Secure JWT authentication
 
 ---
 
-## 🚀 Quick Start
+## ✨ Features
+
+### Task Management
+- ✅ Create, edit, and delete tasks
+- ✅ Task categorization with custom categories
+- ✅ Priority levels (Low, Medium, High)
+- ✅ Due dates and scheduled dates
+- ✅ Task completion tracking
+- ✅ Bulk operations (complete all, delete multiple)
+
+### Calendar & Scheduling
+- 📅 **Today View** - Focus on today's tasks
+- 📆 **Week View** - Monday to Sunday overview
+- 🗓️ **Month View** - Full calendar grid
+- ⚠️ **Overdue View** - Prioritized overdue tasks
+- 🔄 **Custom Date Ranges** - Flexible date filtering
+
+### Task Notes
+- 📝 Add detailed notes to tasks
+- ⏱️ Edit notes within 1-hour window
+- 📜 View note history with timestamps
+- 🗑️ Delete notes when needed
+
+### Search & Filter
+- 🔍 Full-text search across tasks
+- 🏷️ Filter by category
+- ✔️ Filter by completion status
+- ⭐ Filter by priority level
+- 🎯 Combined multi-criteria filtering
+
+### Analytics Dashboard
+- 📊 Task completion statistics
+- 📈 Category breakdown
+- 🎯 Productivity trends
+- ⏰ Overdue task insights
+
+### User Experience
+- 🎨 Clean, modern interface
+- 📱 Fully responsive design (mobile, tablet, desktop)
+- ⚡ Fast and smooth interactions
+- 🌙 Dark mode support (planned)
+- ♿ Accessible components
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| React 18+ | UI framework |
+| TypeScript | Type safety and developer experience |
+| React Router | Client-side routing |
+| Axios | HTTP client for API calls |
+| Tailwind CSS | Utility-first styling |
+| date-fns | Date manipulation |
+| React Hook Form | Form handling |
+| Context API | State management |
+| Lucide React | Icon library |
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ and npm
-- Backend API running (see [backend repo](https://github.com/yourusername/task-management-api))
+- [Node.js](https://nodejs.org/) 18+ and npm
+- [Task Management API](https://github.com/leoleikhiel/TaskManagementAPI) running locally or deployed
 
 ### Installation
 
+1. **Clone the repository**
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/task-management-ui.git
+git clone https://github.com/leoleikhiel/task-management-ui.git
 cd task-management-ui
+```
 
-# Install dependencies
+2. **Install dependencies**
+```bash
 npm install
-
-# Start development server
-npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
+3. **Configure API endpoint**
 
-### Environment Variables
-
-Create `.env` file in the root directory:
-
+Create `.env` file:
 ```env
-VITE_API_URL=https://localhost:7081
+REACT_APP_API_URL=https://localhost:7001/api
 ```
 
-For production:
-```env
-VITE_API_URL=https://your-api-url.azurewebsites.net
+Or update `src/config/api.ts`:
+```typescript
+export const API_BASE_URL = 'https://localhost:7001/api';
+```
+
+4. **Start development server**
+```bash
+npm start
+```
+
+5. **Open in browser**
+```
+http://localhost:3000
 ```
 
 ---
@@ -78,385 +132,350 @@ VITE_API_URL=https://your-api-url.azurewebsites.net
 ## 📁 Project Structure
 
 ```
-src/
-├── components/          # Reusable UI components
-│   ├── Layout.jsx      # App shell with navigation
-│   ├── TaskCard.jsx    # Individual task display
-│   ├── TaskList.jsx    # Reusable task list with states
-│   ├── TaskFormModal.jsx   # Create/Edit task modal
-│   ├── TaskNotes.jsx   # Notes management component
-│   └── ManageCategoriesModal.jsx
-├── contexts/           # React Context providers
-│   ├── AuthContext.jsx    # Authentication state
-│   └── TaskContext.jsx    # Task refresh triggers
-├── pages/              # Route components
-│   ├── Login.jsx       # Authentication page
-│   ├── Dashboard.jsx   # Today's tasks
-│   ├── AllTasks.jsx    # Complete task list
-│   ├── Calendar.jsx    # Calendar view
-│   └── Overdue.jsx     # Overdue tasks
-├── services/           # API communication (minimal usage)
-│   ├── api.js
-│   └── taskService.js
-├── theme.js            # Material-UI theme configuration
-├── calendar-styles.css # React Big Calendar customization
-├── App.jsx             # Root component with routing
-└── main.jsx            # Entry point
+task-management-ui/
+├── public/
+│   ├── index.html
+│   └── favicon.ico
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── auth/           # Authentication components
+│   │   ├── tasks/          # Task-related components
+│   │   ├── calendar/       # Calendar views
+│   │   ├── notes/          # Note components
+│   │   └── common/         # Shared components
+│   ├── pages/              # Page components
+│   │   ├── Dashboard.tsx
+│   │   ├── Login.tsx
+│   │   ├── Register.tsx
+│   │   ├── Tasks.tsx
+│   │   └── Calendar.tsx
+│   ├── services/           # API service layer
+│   │   ├── authService.ts
+│   │   ├── taskService.ts
+│   │   └── noteService.ts
+│   ├── context/            # React Context providers
+│   │   └── AuthContext.tsx
+│   ├── hooks/              # Custom React hooks
+│   │   ├── useAuth.ts
+│   │   ├── useTasks.ts
+│   │   └── useCalendar.ts
+│   ├── types/              # TypeScript type definitions
+│   ├── utils/              # Helper functions
+│   ├── config/             # Configuration files
+│   ├── App.tsx             # Main app component
+│   └── index.tsx           # Entry point
+├── package.json
+└── tailwind.config.js
 ```
 
 ---
 
-## 🛠️ Technologies Used
+## 🎨 UI Components
 
-### Core
-- **React 18.3** - UI library
-- **Vite 5** - Build tool and dev server
-- **React Router 6** - Client-side routing
+### Core Components
+- **TaskCard** - Individual task display
+- **TaskForm** - Create/edit task form
+- **TaskList** - Scrollable task collection
+- **CalendarGrid** - Monthly calendar view
+- **CalendarDayView** - Single day detail
+- **NoteCard** - Task note display
+- **NoteForm** - Add/edit note form
+- **SearchBar** - Task search input
+- **FilterPanel** - Multi-criteria filter controls
+- **AnalyticsDashboard** - Statistics and charts
+- **CategoryBadge** - Colored category labels
+- **PriorityIndicator** - Visual priority markers
 
-### UI Framework
-- **Material-UI (MUI) 6** - Component library
-- **Material Icons** - Icon set
-
-### State Management
-- **React Context API** - Global state
-- **React Hooks** - Local state management
-
-### API & Data
-- **Axios** - HTTP client
-- **React Big Calendar** - Calendar component
-- **Moment.js** - Date manipulation
-
----
-
-## 🎯 Key Components
-
-### AuthContext
-Manages authentication state globally:
-```jsx
-const { user, token, isAuthenticated, login, logout } = useAuth();
-```
-
-Features:
-- JWT token storage (localStorage)
-- Automatic token injection in API calls
-- Auto-logout on 401 responses
-- Token expiration handling
-
-### TaskContext
-Handles task state refresh across components:
-```jsx
-const { triggerRefresh, successMessage } = useTaskContext();
-```
-
-Pattern:
-```jsx
-// Any component can trigger refresh
-await createTask(data);
-triggerRefresh('Task created successfully!');
-
-// All pages with tasks auto-refresh
-useEffect(() => {
-  fetchTasks();
-}, [refreshTrigger]);
-```
-
-### TaskList Component
-Reusable list component with:
-- Loading states
-- Error handling
-- Empty states
-- Task cards rendering
-- Toggle completion
-- Click to edit
-
-Usage:
-```jsx
-<TaskList 
-  apiEndpoint="https://localhost:7081/api/tasks/today"
-  emptyMessage="No tasks for today!"
-/>
-```
-
-### Layout Component
-App shell providing:
-- AppBar with navigation
-- Responsive drawer menu
-- SpeedDial FAB (Create task, Manage categories)
-- User info and logout
-
----
-
-## 🎨 Theme & Styling
-
-### Color Palette
-```javascript
-{
-  primary: '#667eea',        // Purple
-  primaryDark: '#764ba2',    // Dark purple
-  success: '#4CAF50',        // Green
-  error: '#f44336',          // Red
-  warning: '#ff9800',        // Orange
-  
-  categories: {
-    Work: '#2196F3',         // Blue
-    Personal: '#4CAF50',     // Green
-    Shopping: '#FF9800',     // Orange
-    Health: '#E91E63',       // Pink
-    Finance: '#9C27B0',      // Purple
-    Fitness: '#00BCD4',      // Cyan
-    Learning: '#673AB7',     // Deep Purple
-    Home: '#795548'          // Brown
-  }
-}
-```
-
-### Gradients
-- **Primary:** Purple gradient for AppBar
-- **Background:** Light gray gradient
-- **Dashboard:** Purple text gradient
-- **All Tasks:** Green text gradient
-- **Overdue:** Red/orange text gradient
-- **Calendar:** Red/cyan text gradient
-
----
-
-## 📱 Responsive Breakpoints
-
-Using Material-UI breakpoints:
-- **xs:** 0px - 599px (Phone)
-- **sm:** 600px - 899px (Tablet portrait)
-- **md:** 900px - 1199px (Tablet landscape)
-- **lg:** 1200px - 1535px (Desktop)
-- **xl:** 1536px+ (Large desktop)
-
-**Mobile threshold:** `theme.breakpoints.down('md')` (< 900px)
-
-Features:
-- Hamburger menu on mobile
-- Fullscreen modals on phones
-- Simplified calendar views
-- Responsive padding/spacing
+### Authentication
+- **LoginForm** - User login
+- **RegisterForm** - New user registration
+- **ProtectedRoute** - Route guarding
 
 ---
 
 ## 🔐 Authentication Flow
 
-```
-1. User enters email/password
-   ↓
-2. POST /api/auth/login
-   ↓
-3. Backend validates credentials
-   ↓
-4. Returns { token, user }
-   ↓
-5. Store in localStorage
-   ↓
-6. Set axios default Authorization header
-   ↓
-7. Redirect to Dashboard
-   ↓
-8. All API calls include token
-   ↓
-9. On 401 response → Auto logout
+```typescript
+// Login flow
+1. User submits credentials
+2. API returns JWT token
+3. Token stored in localStorage
+4. Token added to API requests
+5. Auto-redirect to dashboard
+
+// Protected routes
+<ProtectedRoute>
+  <Dashboard />
+</ProtectedRoute>
+
+// Token refresh
+- Token expires after 2 hours
+- User redirected to login
+- Previous route saved for post-login redirect
 ```
 
-### Protected Routes
-```jsx
-{isAuthenticated ? (
-  <Layout>
-    <Routes>
-      <Route path="/dashboard" element={<Dashboard />} />
-      {/* ... */}
-    </Routes>
-  </Layout>
-) : (
-  <Routes>
-    <Route path="*" element={<Login />} />
-  </Routes>
+---
+
+## 📡 API Integration
+
+### Service Layer Architecture
+```typescript
+// services/taskService.ts
+export const taskService = {
+  getAllTasks: () => api.get('/tasks'),
+  getTaskById: (id) => api.get(`/tasks/${id}`),
+  createTask: (data) => api.post('/tasks', data),
+  updateTask: (id, data) => api.put(`/tasks/${id}`, data),
+  deleteTask: (id) => api.delete(`/tasks/${id}`),
+  getTodayTasks: () => api.get('/tasks/today'),
+  getWeekTasks: () => api.get('/tasks/week'),
+  getOverdueTasks: () => api.get('/tasks/overdue'),
+  // ... more methods
+};
+```
+
+### Axios Configuration
+```typescript
+// Automatic token injection
+axios.interceptors.request.use((config) => {
+  const token = localStorage.getItem('jwt_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// Error handling
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // Redirect to login
+    }
+    return Promise.reject(error);
+  }
+);
+```
+
+---
+
+## 🎯 Key Features Implementation
+
+### Calendar Integration
+```typescript
+// Get tasks for a specific date range
+const { data } = await taskService.getCalendarTasks(startDate, endDate);
+
+// Group tasks by date
+const tasksByDate = groupBy(data, (task) => 
+  format(new Date(task.scheduledDate || task.dueDate), 'yyyy-MM-dd')
+);
+
+// Render calendar grid
+<CalendarGrid tasks={tasksByDate} />
+```
+
+### Real-time Search
+```typescript
+// Debounced search input
+const [searchTerm, setSearchTerm] = useState('');
+const debouncedSearch = useDebounce(searchTerm, 300);
+
+useEffect(() => {
+  if (debouncedSearch) {
+    searchTasks(debouncedSearch);
+  }
+}, [debouncedSearch]);
+```
+
+### Task Notes with Edit Window
+```typescript
+// Check if note is editable (1-hour window)
+const isEditable = (note) => {
+  const hoursSinceCreation = differenceInHours(
+    new Date(),
+    new Date(note.createdAt)
+  );
+  return hoursSinceCreation < 1;
+};
+
+// Show edit button conditionally
+{isEditable(note) && (
+  <button onClick={() => editNote(note.id)}>Edit</button>
 )}
 ```
 
 ---
 
-## 🗓️ Calendar Integration
+## 📱 Responsive Design
 
-### Features
-- Multiple views: Month, Week, Day, Agenda
-- Color-coded events (upcoming/completed/overdue)
-- Click event to edit task
-- Navigate between dates
-- Responsive views (Day + Agenda on mobile)
+### Breakpoints
+```css
+/* Mobile First Approach */
+sm: 640px   /* Tablets */
+md: 768px   /* Small laptops */
+lg: 1024px  /* Desktops */
+xl: 1280px  /* Large screens */
+2xl: 1536px /* Extra large */
+```
 
-### Event Colors
-- **Purple** - Upcoming tasks
-- **Green** (70% opacity) - Completed tasks
-- **Red** - Overdue tasks
+### Example Usage
+```jsx
+<div className="
+  grid 
+  grid-cols-1 
+  md:grid-cols-2 
+  lg:grid-cols-3 
+  gap-4
+">
+  {/* Responsive grid layout */}
+</div>
+```
 
-### Data Flow
+---
+
+## 🧪 Testing
+
+### Run Tests
+```bash
+npm test
+```
+
+### Test Coverage
+```bash
+npm run test:coverage
+```
+
+### End-to-End Testing (Planned)
+- Cypress for E2E tests
+- Component testing with React Testing Library
+
+---
+
+## 🎨 Styling Guide
+
+### Tailwind Utility Classes
+```jsx
+// Common patterns
+<button className="
+  bg-blue-600 
+  hover:bg-blue-700 
+  text-white 
+  font-semibold 
+  py-2 px-4 
+  rounded-lg 
+  transition-colors
+">
+  Click Me
+</button>
+```
+
+### Color Palette
 ```javascript
-// Fetch tasks → Filter by date → Map to calendar events
-tasks
-  .filter(task => task.scheduledDate || task.dueDate)
-  .map(task => ({
-    id: task.id,
-    title: task.title,
-    start: new Date(task.scheduledDate || task.dueDate),
-    end: new Date(task.scheduledDate || task.dueDate),
-    allDay: true,
-    resource: task  // Full task object
-  }))
+// tailwind.config.js
+colors: {
+  primary: {
+    50: '#eff6ff',
+    500: '#3b82f6',
+    900: '#1e3a8a',
+  },
+  success: '#10b981',
+  warning: '#f59e0b',
+  danger: '#ef4444',
+}
 ```
 
 ---
 
-## 🧪 Development
+## 🚀 Building for Production
 
-### Available Scripts
-
+### Build Application
 ```bash
-# Start development server
-npm run dev
-
-# Build for production
 npm run build
+```
 
-# Preview production build
+### Preview Production Build
+```bash
 npm run preview
-
-# Lint code
-npm run lint
 ```
 
-### Code Quality
-- ESLint configured for React
-- Follows React best practices
-- Component-based architecture
-- Reusable patterns
-
-### Performance Considerations
-- Optimistic UI updates
-- Lazy loading (potential improvement)
-- Memoization (potential improvement)
-- Code splitting via routes
+### Environment Variables
+```env
+# Production
+REACT_APP_API_URL=https://api.yourdomain.com/api
+REACT_APP_ENV=production
+```
 
 ---
 
-## 📦 Build & Deployment
+## 🐛 Common Issues & Solutions
 
-### Build for Production
-
+### Issue: "Network Error / API not reachable"
 ```bash
+# Check API is running
+# Verify REACT_APP_API_URL in .env
+# Check CORS settings in API
+```
+
+### Issue: "Token expired"
+```bash
+# Tokens expire after 2 hours
+# Re-login to get new token
+# Implement token refresh (future enhancement)
+```
+
+### Issue: "Build fails"
+```bash
+# Clear node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
 npm run build
 ```
 
-Output: `dist/` directory
-
-### Deploy to Vercel (Recommended)
-
-```bash
-# Install Vercel CLI
-npm install -g vercel
-
-# Deploy
-vercel --prod
-```
-
-### Deploy to Netlify
-
-```bash
-# Build
-npm run build
-
-# Deploy dist/ folder via Netlify UI
-# or use Netlify CLI
-```
-
-### Environment Variables in Production
-Set in hosting platform:
-- `VITE_API_URL` - Backend API URL
-
 ---
 
-## 🐛 Troubleshooting
+## 🛣️ Roadmap
 
-### "API call fails with CORS error"
-**Solution:** Ensure backend CORS is configured for your frontend URL
+### ✅ Phase 1: Core Features (Completed)
+- [x] Authentication UI
+- [x] Task CRUD interface
+- [x] Basic calendar view
+- [x] Search and filter
+- [x] Task notes interface
 
-### "Token expired" messages
-**Solution:** Normal behavior - user will be redirected to login
-
-### "Calendar buttons don't work"
-**Solution:** Hard refresh browser (Ctrl+Shift+R)
-
-### "Mobile menu doesn't open"
-**Solution:** Check if `isMobile` is detecting correctly
-
----
-
-## 🔮 Future Enhancements
-
-### Planned Features
-- [ ] Google OAuth integration
-- [ ] Google Calendar two-way sync
-- [ ] Dark mode toggle
-- [ ] Search and advanced filtering
-- [ ] Task drag-and-drop reordering
-- [ ] Export tasks (CSV/PDF)
+### 🔄 Phase 2: Enhanced UX (In Progress)
+- [ ] Drag-and-drop task reordering
 - [ ] Keyboard shortcuts
-- [ ] Offline support (PWA)
+- [ ] Toast notifications
+- [ ] Loading skeletons
+- [ ] Error boundaries
 
-### Performance Optimizations
-- [ ] React.memo for expensive components
-- [ ] Virtual scrolling for large lists
-- [ ] Image optimization
-- [ ] Code splitting per route
+### 📋 Phase 3: Advanced Features (Planned)
+- [ ] Dark mode toggle
+- [ ] Export tasks (CSV, PDF)
+- [ ] Task templates
+- [ ] Recurring tasks
+- [ ] Task sharing/collaboration
+- [ ] Mobile app (React Native)
 
----
-
-## 📝 API Integration
-
-This frontend connects to the [Task Management API](https://github.com/yourusername/task-management-api).
-
-### Required Endpoints
-
-**Authentication:**
-- POST `/api/auth/login`
-- POST `/api/auth/register`
-
-**Tasks:**
-- GET `/api/tasks` - All tasks
-- GET `/api/tasks/today` - Today's tasks
-- GET `/api/tasks/week` - This week
-- GET `/api/tasks/overdue` - Overdue tasks
-- GET `/api/tasks/{id}` - Single task
-- POST `/api/tasks` - Create task
-- PUT `/api/tasks/{id}` - Update task
-- DELETE `/api/tasks/{id}` - Delete task
-
-**Notes:**
-- GET `/api/tasks/{id}/notes`
-- POST `/api/tasks/{id}/notes`
-- PUT `/api/tasks/{id}/notes/{noteId}`
-- DELETE `/api/tasks/{id}/notes/{noteId}`
-
-**Categories:**
-- GET `/api/categories`
-- POST `/api/categories`
-- DELETE `/api/categories/{id}`
+### 🚀 Phase 4: Optimization (Future)
+- [ ] PWA capabilities
+- [ ] Offline mode
+- [ ] Performance optimization
+- [ ] Accessibility improvements
+- [ ] Internationalization (i18n)
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions, issues, and feature requests are welcome!
 
-### Development Guidelines
-1. Follow existing code style
-2. Use Material-UI components
-3. Maintain responsive design
-4. Add comments for complex logic
-5. Test on mobile devices
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
@@ -466,87 +485,60 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 👤 Author
+## 👨‍💻 Author
 
 **Leotero Quirequire**
-- LinkedIn: [Leotero Quirequire](https://www.linkedin.com/in/leotero-quirequire-32ab66156/)
+- LinkedIn: [linkedin.com/in/leotero-quirequire-32ab66156](https://www.linkedin.com/in/leotero-quirequire-32ab66156/)
 - GitHub: [@leoleikhiel](https://github.com/leoleikhiel)
-- Portfolio: [Coming Soon](#)
+- Portfolio: [Coming Soon]
 
 ---
 
 ## 🙏 Acknowledgments
 
-- Backend API: [Task Management API](https://github.com/yourusername/task-management-api)
-- Material-UI for the component library
-- React Big Calendar for calendar functionality
-- The React community for excellent documentation
+Built to demonstrate:
+- Modern React development patterns
+- TypeScript integration
+- Clean component architecture
+- Responsive design principles
+- API integration best practices
+- User experience design
 
 ---
 
-## 📸 Screenshots
+## 📖 Resources
 
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
-*Today's tasks with color-coded categories*
+**Official Documentation:**
+- [React Documentation](https://react.dev/)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [React Router](https://reactrouter.com/)
 
-### Calendar View
-![Calendar](screenshots/calendar.png)
-*Visual timeline of all tasks*
-
-### Mobile Responsive
-![Mobile](screenshots/mobile.png)
-*Hamburger menu and fullscreen modals*
-
-### Task Notes
-![Notes](screenshots/notes.png)
-*Add and edit task notes*
+**Learning Resources:**
+- React Patterns
+- TypeScript Best Practices
+- Web Accessibility Guidelines
 
 ---
 
-## 🚀 Getting Started Guide
+## 🔗 Related Repositories
 
-### For Beginners
-
-1. **Clone both repositories:**
-   ```bash
-   git clone https://github.com/yourusername/task-management-api.git
-   git clone https://github.com/yourusername/task-management-ui.git
-   ```
-
-2. **Start backend first:**
-   ```bash
-   cd task-management-api
-   dotnet run
-   ```
-
-3. **Then start frontend:**
-   ```bash
-   cd task-management-ui
-   npm install
-   npm run dev
-   ```
-
-4. **Open browser:** `http://localhost:5173`
-
-5. **Test login:** Use seeded credentials from backend
+- **Backend API:** [TaskManagementAPI](https://github.com/leoleikhiel/TaskManagementAPI)
 
 ---
 
-## 💡 Learning Resources
+## 📞 Support
 
-Built this app to learn React? Check out:
-- [React Official Tutorial](https://react.dev/learn)
-- [Material-UI Documentation](https://mui.com/material-ui/getting-started/)
-- [React Router Guide](https://reactrouter.com/en/main)
-- [Full-Stack Development Path](#)
+Having issues? Check out:
+- [GitHub Issues](https://github.com/leoleikhiel/task-management-ui/issues)
+- [API Documentation](https://github.com/leoleikhiel/TaskManagementAPI)
 
 ---
 
-**⭐ If you found this helpful, please star the repository!**
+**Built with ❤️ using React & Tailwind CSS**
 
----
+*A modern, responsive task management interface demonstrating professional frontend development and user-centric design.*
 
-*Last Updated: December 2024*
-*Version: 1.0.0*
-*Status: ✅ Production Ready*
+**Version:** 1.0.0  
+**Last Updated:** December 2025  
+**Status:** Active Development
